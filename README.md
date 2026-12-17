@@ -134,7 +134,7 @@ A modular backend application designed to manage rice mill operations.
   </a>
 </p>
 
-- 📧 Email: Add your professional email address
+- 📧 Email: pranaypuvaati@gmail.com
 - 💼 LinkedIn: [Pranay Kumar](https://www.linkedin.com/in/pranay-puvvati)
 - 🐙 GitHub: [pranay8873](https://github.com/pranay8873)
 
