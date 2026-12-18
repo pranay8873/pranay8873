@@ -1,0 +1,31 @@
+name: Auto Refresh Streak Card
+
+on:
+  schedule:
+    # Runs every day at 00:30 UTC (6:00 AM IST)
+    - cron: '30 0 * * *'
+  workflow_dispatch: # Lets you trigger it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Update cache-busting timestamp in README
+        run: |
+          TIMESTAMP=$(date +%s)
+          sed -i -E "s|(&v=[0-9]+)|\&v=${TIMESTAMP}|g" README.md
+          # If &v= isn't present yet on the streak URL, add it:
+          grep -q "&v=" README.md || sed -i -E "s|(github-readme-streak-stats\.herokuapp\.com/\?user=pranay8873&theme=tokyonight&hide_border=true)|\1\&v=${TIMESTAMP}|g" README.md
+
+      - name: Commit and push if changed
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: refresh streak card cache" && git push)
