@@ -114,7 +114,7 @@ A modular backend application designed to manage rice mill operations.
 
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=pranay8873&show_icons=true&theme=tokyonight&hide_border=true" height="165"/>
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=pranay8873&theme=tokyonight&hide_border=true&v=2" height="165"/>
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=pranay8873&theme=tokyonight&hide_border=true&v=1797617050" height="165"/>
 </p>
 
 <p align="center">
